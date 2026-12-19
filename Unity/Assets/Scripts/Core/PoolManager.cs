@@ -31,11 +31,14 @@ namespace ArcticSledRush.Core
             for (int i = 0; i < count; i++)
             {
                 var go = Instantiate(prefab, _poolRoot);
+                ApplyUrpMaterial(go);
                 go.SetActive(false);
                 _instanceToPrefab[go] = prefab;
                 q.Enqueue(go);
             }
         }
+
+        public Material fallbackUrpMaterial;
 
         public GameObject Spawn(GameObject prefab, Vector3 pos, Quaternion rot, Transform parent = null)
         {
@@ -54,6 +57,7 @@ namespace ArcticSledRush.Core
             {
                 go = Instantiate(prefab);
                 _instanceToPrefab[go] = prefab;
+                ApplyUrpMaterial(go);
             }
 
             var t = go.transform;
@@ -62,6 +66,14 @@ namespace ArcticSledRush.Core
             t.localScale = prefab.transform.localScale;
             go.SetActive(true);
             return go;
+        }
+
+        private void ApplyUrpMaterial(GameObject go)
+        {
+            if (fallbackUrpMaterial == null || go == null) return;
+            var rends = go.GetComponentsInChildren<Renderer>(true);
+            for (int i = 0; i < rends.Length; i++)
+                if (rends[i] != null) rends[i].sharedMaterial = fallbackUrpMaterial;
         }
 
         public void Despawn(GameObject go)

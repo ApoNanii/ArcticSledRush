@@ -117,6 +117,9 @@ namespace ArcticSledRush.Data
     [CreateAssetMenu(fileName = "ArcticGameCatalog", menuName = "ArcticSledRush/Game Catalog")]
     public class ArcticGameCatalogSO : ScriptableObject
     {
+        [Header("Shared URP Materials")]
+        public Material sharedPaletteMaterial;
+
         [Header("Speed Curve (20 m/s -> 55 m/s)")]
         public float startSpeed = 20f;
         public float maxSpeed = 55f;

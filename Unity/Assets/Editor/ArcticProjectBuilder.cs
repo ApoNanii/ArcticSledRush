@@ -21,22 +21,134 @@ namespace ArcticSledRush.Editor
         {
             Debug.Log("[ArcticBuilder] Starting full project & scene assembly...");
 
+            // 0. Force-reimport all 2D art so every Sprite, 9-slice, Skybox, and Palette has exact settings
+            ForceConfigureAllTextures();
+
             // 1. Ensure shared URP palette material & 5 panoramic skyboxes
             var paletteMat = EnsurePaletteMaterial();
             var skyMats = EnsureSkyboxMaterials();
+            var snowParticleMat = EnsureSnowParticleMaterial();
 
             // 2. Build & populate ArcticGameCatalogSO
-            var catalog = BuildCatalog(skyMats);
+            var catalog = BuildCatalog(paletteMat, skyMats);
 
             // 3. Build Main.unity scene
-            BuildMainScene(catalog);
+            BuildMainScene(catalog, skyMats[0], snowParticleMat);
 
             // 4. Configure Android & iOS & PlayerSettings
             BuildScript.ConfigureMobileAndSharedSettings();
 
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
+            VerifyCriticalAssets(catalog);
             Debug.Log("[ArcticBuilder] Completed Catalog & Main.unity successfully!");
+        }
+
+        private static void ForceConfigureAllTextures()
+        {
+            string[] guids = AssetDatabase.FindAssets("t:Texture2D", new[] { "Assets/Art2D", "Assets/Materials" });
+            AssetDatabase.StartAssetEditing();
+            try
+            {
+                foreach (string g in guids)
+                {
+                    string path = AssetDatabase.GUIDToAssetPath(g);
+                    var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+                    if (importer == null) continue;
+                    string p = path.Replace("\\", "/");
+                    bool dirty = false;
+
+                    if (p.Contains("/Art2D/Icons/") || p.Contains("/Art2D/UI/") || p.Contains("/Art2D/Shop/") || p.Contains("/Art2D/Particles/"))
+                    {
+                        if (importer.textureType != TextureImporterType.Sprite)
+                        {
+                            importer.textureType = TextureImporterType.Sprite;
+                            importer.spriteImportMode = SpriteImportMode.Single;
+                            importer.mipmapEnabled = false;
+                            importer.alphaIsTransparency = true;
+                            dirty = true;
+                        }
+                        if (p.EndsWith("btn_green.png") || p.EndsWith("btn_blue.png") || p.EndsWith("btn_red.png"))
+                        {
+                            importer.spriteBorder = new Vector4(64, 56, 64, 56);
+                            dirty = true;
+                        }
+                        else if (p.EndsWith("panel_ice.png"))
+                        {
+                            importer.spriteBorder = new Vector4(80, 80, 80, 80);
+                            dirty = true;
+                        }
+                        else if (p.EndsWith("progress_bg.png") || p.EndsWith("progress_fill.png"))
+                        {
+                            importer.spriteBorder = new Vector4(36, 48, 36, 48);
+                            dirty = true;
+                        }
+                    }
+                    else if (p.EndsWith("palette_arctic.png"))
+                    {
+                        importer.textureType = TextureImporterType.Default;
+                        importer.mipmapEnabled = false;
+                        importer.filterMode = FilterMode.Point;
+                        importer.textureCompression = TextureImporterCompression.Uncompressed;
+                        dirty = true;
+                    }
+
+                    if (dirty) importer.SaveAndReimport();
+                }
+            }
+            finally
+            {
+                AssetDatabase.StopAssetEditing();
+            }
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+        }
+
+        private static Material EnsureSnowParticleMaterial()
+        {
+            const string matPath = "Assets/Materials/Mat_SnowParticleURP.mat";
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(matPath);
+            var shader = Shader.Find("Universal Render Pipeline/Particles/Unlit") ?? Shader.Find("Universal Render Pipeline/Unlit");
+            if (mat == null)
+            {
+                mat = new Material(shader);
+                AssetDatabase.CreateAsset(mat, matPath);
+            }
+            else if (shader != null)
+            {
+                mat.shader = shader;
+            }
+            var tex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Art2D/Particles/part_snowflake.png");
+            if (tex != null)
+            {
+                mat.SetTexture("_BaseMap", tex);
+                mat.mainTexture = tex;
+            }
+            mat.SetFloat("_Surface", 1f); // Transparent
+            mat.SetFloat("_Blend", 0f);   // Alpha
+            mat.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.SrcAlpha);
+            mat.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+            mat.SetFloat("_ZWrite", 0f);
+            mat.SetColor("_BaseColor", Color.white);
+            mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            mat.renderQueue = 3000;
+            EditorUtility.SetDirty(mat);
+            return mat;
+        }
+
+        private static void VerifyCriticalAssets(ArcticGameCatalogSO cat)
+        {
+            int missing = 0;
+            if (cat.sharedPaletteMaterial == null) { Debug.LogError("[ArcticBuilder] MISSING sharedPaletteMaterial!"); missing++; }
+            if (cat.logoSprite == null) { Debug.LogError("[ArcticBuilder] MISSING logoSprite!"); missing++; }
+            if (cat.btnGreen == null) { Debug.LogError("[ArcticBuilder] MISSING btnGreen!"); missing++; }
+            if (cat.btnBlue == null) { Debug.LogError("[ArcticBuilder] MISSING btnBlue!"); missing++; }
+            if (cat.btnRed == null) { Debug.LogError("[ArcticBuilder] MISSING btnRed!"); missing++; }
+            if (cat.panelIce == null) { Debug.LogError("[ArcticBuilder] MISSING panelIce!"); missing++; }
+            if (cat.sleds.Count == 0 || cat.sleds[0].modelPrefab == null) { Debug.LogError("[ArcticBuilder] MISSING sled model!"); missing++; }
+            if (cat.skins.Count == 0 || cat.skins[0].modelPrefab == null) { Debug.LogError("[ArcticBuilder] MISSING skin model!"); missing++; }
+            if (cat.trackModules == null || cat.trackModules.Length == 0 || cat.trackModules[0] == null) { Debug.LogError("[ArcticBuilder] MISSING track module!"); missing++; }
+            Debug.Log($"[ArcticBuilder] Asset verification complete. Missing critical assets: {missing}");
+            if (missing > 0) throw new System.Exception($"Build aborted: {missing} critical assets are null!");
         }
 
         private static Material EnsurePaletteMaterial()
@@ -86,7 +198,7 @@ namespace ArcticSledRush.Editor
 
         private static T Load<T>(string path) where T : Object => AssetDatabase.LoadAssetAtPath<T>(path);
 
-        private static ArcticGameCatalogSO BuildCatalog(Material[] skyMats)
+        private static ArcticGameCatalogSO BuildCatalog(Material paletteMat, Material[] skyMats)
         {
             const string catPath = "Assets/Data/ArcticGameCatalog.asset";
             var cat = AssetDatabase.LoadAssetAtPath<ArcticGameCatalogSO>(catPath);
@@ -96,6 +208,7 @@ namespace ArcticSledRush.Editor
                 AssetDatabase.CreateAsset(cat, catPath);
             }
 
+            cat.sharedPaletteMaterial = paletteMat;
             cat.startSpeed = 20f;
             cat.maxSpeed = 55f;
             cat.distanceToMaxSpeed = 2200f;
@@ -367,9 +480,20 @@ namespace ArcticSledRush.Editor
             return list;
         }
 
-        private static void BuildMainScene(ArcticGameCatalogSO catalog)
+        private static void BuildMainScene(ArcticGameCatalogSO catalog, Material defaultSkybox, Material snowParticleMat)
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+
+            // Bright festive skybox & soft snow fog right from frame 0
+            if (defaultSkybox != null) RenderSettings.skybox = defaultSkybox;
+            RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Trilight;
+            RenderSettings.ambientSkyColor = new Color(0.66f, 0.85f, 1f);
+            RenderSettings.ambientEquatorColor = new Color(0.85f, 0.93f, 1f);
+            RenderSettings.ambientGroundColor = new Color(0.50f, 0.65f, 0.84f);
+            RenderSettings.fog = true;
+            RenderSettings.fogMode = FogMode.ExponentialSquared;
+            RenderSettings.fogColor = new Color(0.62f, 0.83f, 1f);
+            RenderSettings.fogDensity = 0.0075f;
 
             // Sun Light
             var lightGo = new GameObject("SunLight");
@@ -418,6 +542,12 @@ namespace ArcticSledRush.Editor
             shape.scale = new Vector3(26f, 6f, 26f);
             var em = snowPs.emission;
             em.rateOverTime = 75f;
+            var snowRend = snowGo.GetComponent<ParticleSystemRenderer>();
+            if (snowRend != null && snowParticleMat != null)
+            {
+                snowRend.sharedMaterial = snowParticleMat;
+                snowRend.renderMode = ParticleSystemRenderMode.Billboard;
+            }
 
             // Core Systems
             var sysGo = new GameObject("GameSystems");

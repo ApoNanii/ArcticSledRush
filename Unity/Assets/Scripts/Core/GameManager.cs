@@ -55,6 +55,9 @@ namespace ArcticSledRush.Core
             if (ResolutionManager.Instance != null)
                 ResolutionManager.Instance.ApplyQualityTier((QualityTier)SaveSystem.Load().qualityTier);
 
+            if (PoolManager.Instance != null && catalog != null)
+                PoolManager.Instance.fallbackUrpMaterial = catalog.sharedPaletteMaterial;
+
             if (player != null)
             {
                 player.catalog = catalog;
@@ -68,6 +71,8 @@ namespace ArcticSledRush.Core
                 track.catalog = catalog;
                 track.player = player;
                 PrewarmPools();
+                // Show live snowy 3D slope & skybox right behind the penguin in Main Menu!
+                track.ResetTrack(BiomeType.City, true);
             }
             if (AudioManager.Instance != null)
                 AudioManager.Instance.catalog = catalog;

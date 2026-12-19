@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 0}
   m_Name: ArcticGameCatalog
   m_EditorClassIdentifier: Assembly-CSharp:ArcticSledRush.Data:ArcticGameCatalogSO
+  sharedPaletteMaterial: {fileID: 2100000, guid: ca53672d483f16045a2df2e5ddb3780d, type: 2}
   startSpeed: 20
   maxSpeed: 55
   distanceToMaxSpeed: 2200

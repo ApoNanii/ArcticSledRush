@@ -136,6 +136,14 @@ namespace ArcticSledRush.Gameplay
             }
 
             _cachedRenderers = visualRoot.GetComponentsInChildren<Renderer>(true);
+            if (catalog.sharedPaletteMaterial != null)
+            {
+                for (int i = 0; i < _cachedRenderers.Length; i++)
+                {
+                    if (_cachedRenderers[i] != null)
+                        _cachedRenderers[i].sharedMaterial = catalog.sharedPaletteMaterial;
+                }
+            }
         }
 
         public void ResetForRun()

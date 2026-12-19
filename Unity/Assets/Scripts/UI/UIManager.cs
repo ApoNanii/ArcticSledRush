@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
 using ArcticSledRush.Core;
 using ArcticSledRush.Data;
 using ArcticSledRush.Audio;
@@ -12,7 +11,8 @@ namespace ArcticSledRush.UI
 {
     /// <summary>
     /// Section 10 & 11: Builds and drives all 10 responsive adaptive screens using 9-slice glossy sprites,
-    /// AutoSize SDF TextMeshPro, SafeAreaFitter, ElasticAppear, rotating 3D shop preview, tutorial, and hidden debug overlay.
+    /// Unity built-in LegacyRuntime.ttf with BestFit + navy Outline (100% reliable on Android/WebGL/iOS),
+    /// SafeAreaFitter, ElasticAppear, rotating 3D shop preview, tutorial, and hidden debug overlay.
     /// </summary>
     public class UIManager : MonoBehaviour
     {
@@ -20,30 +20,31 @@ namespace ArcticSledRush.UI
 
         private Canvas _canvas;
         private RectTransform _safeRoot;
+        private Font _uiFont;
         private readonly Dictionary<GameState, GameObject> _panels = new Dictionary<GameState, GameObject>();
 
         // HUD elements
-        private TMP_Text _hudScoreTxt;
-        private TMP_Text _hudCoinsTxt;
-        private TMP_Text _hudComboTxt;
-        private TMP_Text _hudToastTxt;
-        private TMP_Text _hudTutTxt;
+        private Text _hudScoreTxt;
+        private Text _hudCoinsTxt;
+        private Text _hudComboTxt;
+        private Text _hudToastTxt;
+        private Text _hudTutTxt;
         private Image[] _heartIcons;
         private Image _progressFillImg;
-        private TMP_Text _progressPctTxt;
+        private Text _progressPctTxt;
         private Image _activePowerIcon;
         private Image _activePowerFill;
         private GameObject _activePowerBadge;
 
         // Menu counters
-        private TMP_Text _menuCoinsTxt;
-        private TMP_Text _menuGemsTxt;
+        private Text _menuCoinsTxt;
+        private Text _menuGemsTxt;
         private Button _dailyGiftBtn;
-        private TMP_Text _dailyGiftTxt;
+        private Text _dailyGiftTxt;
 
         // End screen
-        private TMP_Text _endTitleTxt;
-        private TMP_Text _endStatsTxt;
+        private Text _endTitleTxt;
+        private Text _endStatsTxt;
         private GameObject _endNewRecordBadge;
         private Button _reviveBtn;
 
@@ -53,11 +54,10 @@ namespace ArcticSledRush.UI
         private Transform _missionsRoot;
         private Transform _lbRoot;
         private int _shopTab;
-        private string _lbPeriod = "all";
 
         // Debug overlay
         private GameObject _debugPanel;
-        private TMP_Text _debugTxt;
+        private Text _debugTxt;
         private float _toastTimer;
         private int _versionTapCount;
 
@@ -65,6 +65,10 @@ namespace ArcticSledRush.UI
         {
             if (catalog == null && GameManager.Instance != null)
                 catalog = GameManager.Instance.catalog;
+
+            _uiFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            if (_uiFont == null)
+                _uiFont = Font.CreateDynamicFontFromOSFont("Arial", 32);
 
             BuildCanvas();
             BuildAllScreens();
@@ -137,6 +141,11 @@ namespace ArcticSledRush.UI
                 logo.preserveAspect = true;
                 SetAnchors(logo.rectTransform, new Vector2(0.12f, 0.42f), new Vector2(0.88f, 0.80f));
             }
+            else
+            {
+                var title = CreateText("TitleFallback", p.transform, "ARCTIC SLED RUSH", 64, Color.white);
+                SetAnchors(title.rectTransform, new Vector2(0.10f, 0.48f), new Vector2(0.90f, 0.72f));
+            }
             var tip = CreateText("Tip", p.transform, "GLISSEZ À GAUCHE / DROITE POUR ESQUIVER !", 34, Color.white);
             SetAnchors(tip.rectTransform, new Vector2(0.08f, 0.14f), new Vector2(0.92f, 0.28f));
         }
@@ -146,26 +155,30 @@ namespace ArcticSledRush.UI
             var p = CreateScreenPanel(GameState.MainMenu, false);
 
             // Top currency bar
-            var topBar = CreatePanelBox("TopBar", p.transform, new Color(0.12f, 0.22f, 0.40f, 0.78f), false);
+            var topBar = CreatePanelBox("TopBar", p.transform, new Color(0.10f, 0.20f, 0.38f, 0.78f), false);
             SetAnchors(topBar, new Vector2(0.03f, 0.90f), new Vector2(0.97f, 0.985f));
             var hlg = topBar.gameObject.AddComponent<HorizontalLayoutGroup>();
-            hlg.padding = new RectOffset(20, 20, 10, 10);
-            hlg.spacing = 18;
+            hlg.padding = new RectOffset(20, 20, 8, 8);
+            hlg.spacing = 16;
             hlg.childAlignment = TextAnchor.MiddleCenter;
             hlg.childControlWidth = true;
             hlg.childControlHeight = true;
 
-            _menuCoinsTxt = CreateText("CoinsTxt", topBar, "150", 36, new Color(1f, 0.85f, 0.25f));
-            _menuGemsTxt = CreateText("GemsTxt", topBar, "5", 36, new Color(0.35f, 0.85f, 1f));
-            var setBtn = CreateButton("BtnSettings", topBar, LocalizationManager.Get("settings"), catalog?.btnBlue, () => GameManager.Instance?.SetState(GameState.Settings));
-            setBtn.GetComponent<RectTransform>().sizeDelta = new Vector2(220, 80);
+            _menuCoinsTxt = CreateText("CoinsTxt", topBar, "150", 36, new Color(1f, 0.86f, 0.25f));
+            _menuGemsTxt = CreateText("GemsTxt", topBar, "5", 36, new Color(0.40f, 0.88f, 1f));
+            CreateButton("BtnSettings", topBar, LocalizationManager.Get("settings"), catalog?.btnBlue, () => GameManager.Instance?.SetState(GameState.Settings));
 
             // Logo top-center
             if (catalog != null && catalog.logoSprite != null)
             {
                 var logo = CreateImage("MenuLogo", p.transform, catalog.logoSprite);
                 logo.preserveAspect = true;
-                SetAnchors(logo.rectTransform, new Vector2(0.10f, 0.68f), new Vector2(0.90f, 0.89f));
+                SetAnchors(logo.rectTransform, new Vector2(0.14f, 0.66f), new Vector2(0.86f, 0.89f));
+            }
+            else
+            {
+                var t = CreateText("MenuTitle", p.transform, "ARCTIC SLED RUSH", 64, Color.white);
+                SetAnchors(t.rectTransform, new Vector2(0.10f, 0.72f), new Vector2(0.90f, 0.88f));
             }
 
             // Bottom action buttons (leaves center clear for 3D animated penguin!)
@@ -173,7 +186,7 @@ namespace ArcticSledRush.UI
             bottomCol.transform.SetParent(p.transform, false);
             SetAnchors(bottomCol.GetComponent<RectTransform>(), new Vector2(0.08f, 0.03f), new Vector2(0.92f, 0.34f));
             var vlg = bottomCol.GetComponent<VerticalLayoutGroup>();
-            vlg.spacing = 14;
+            vlg.spacing = 12;
             vlg.childControlWidth = true;
             vlg.childControlHeight = true;
 
@@ -193,7 +206,7 @@ namespace ArcticSledRush.UI
             CreateButton("BtnLeaderboard", navRow.transform, LocalizationManager.Get("leaderboard"), catalog?.btnBlue, () => { RefreshLeaderboard("all"); GameManager.Instance?.SetState(GameState.Leaderboard); });
 
             _dailyGiftBtn = CreateButton("BtnDailyGift", bottomCol.transform, LocalizationManager.Get("daily_gift"), catalog?.btnGreen, OnClaimDailyGift);
-            _dailyGiftTxt = _dailyGiftBtn.GetComponentInChildren<TMP_Text>();
+            _dailyGiftTxt = _dailyGiftBtn.GetComponentInChildren<Text>();
 
             // Subtle version button (5 taps toggles hidden debug HUD)
             var verBtn = CreateButton("VerDebug", p.transform, "v1.0", null, () =>
@@ -205,7 +218,7 @@ namespace ArcticSledRush.UI
                     GameManager.Instance.ShowDebugOverlay = !GameManager.Instance.ShowDebugOverlay;
                 }
             });
-            SetAnchors(verBtn.GetComponent<RectTransform>(), new Vector2(0.01f, 0.005f), new Vector2(0.12f, 0.035f));
+            SetAnchors(verBtn.GetComponent<RectTransform>(), new Vector2(0.01f, 0.005f), new Vector2(0.11f, 0.04f));
         }
 
         private void BuildHudScreen()
@@ -215,7 +228,7 @@ namespace ArcticSledRush.UI
             // Top-left: Hearts + Score + Combo
             var topLeft = new GameObject("HudTopLeft", typeof(RectTransform), typeof(VerticalLayoutGroup));
             topLeft.transform.SetParent(p.transform, false);
-            SetAnchors(topLeft.GetComponent<RectTransform>(), new Vector2(0.025f, 0.84f), new Vector2(0.48f, 0.98f));
+            SetAnchors(topLeft.GetComponent<RectTransform>(), new Vector2(0.025f, 0.80f), new Vector2(0.48f, 0.98f));
             var vlg = topLeft.GetComponent<VerticalLayoutGroup>();
             vlg.spacing = 6; vlg.childControlWidth = true; vlg.childControlHeight = true;
 
@@ -227,43 +240,46 @@ namespace ArcticSledRush.UI
             for (int i = 0; i < 3; i++)
             {
                 _heartIcons[i] = CreateImage("Heart" + i, heartsRow.transform, catalog?.iconHeart);
-                _heartIcons[i].rectTransform.sizeDelta = new Vector2(54, 54);
+                if (_heartIcons[i].sprite == null) _heartIcons[i].color = new Color(0.90f, 0.22f, 0.24f);
+                _heartIcons[i].rectTransform.sizeDelta = new Vector2(52, 52);
             }
 
-            _hudScoreTxt = CreateText("ScoreTxt", topLeft.transform, "0", 48, Color.white, TextAlignmentOptions.Left);
-            _hudComboTxt = CreateText("ComboTxt", topLeft.transform, "", 32, new Color(1f, 0.85f, 0.25f), TextAlignmentOptions.Left);
+            _hudScoreTxt = CreateText("ScoreTxt", topLeft.transform, "0", 48, Color.white, TextAnchor.MiddleLeft);
+            _hudComboTxt = CreateText("ComboTxt", topLeft.transform, "", 32, new Color(1f, 0.85f, 0.25f), TextAnchor.MiddleLeft);
 
             // Top-right: Coins + Pause + Replay
             var topRight = new GameObject("HudTopRight", typeof(RectTransform), typeof(HorizontalLayoutGroup));
             topRight.transform.SetParent(p.transform, false);
-            SetAnchors(topRight.GetComponent<RectTransform>(), new Vector2(0.54f, 0.90f), new Vector2(0.975f, 0.98f));
+            SetAnchors(topRight.GetComponent<RectTransform>(), new Vector2(0.54f, 0.89f), new Vector2(0.975f, 0.98f));
             var rh = topRight.GetComponent<HorizontalLayoutGroup>();
             rh.spacing = 10; rh.childAlignment = TextAnchor.MiddleRight; rh.childControlWidth = true; rh.childControlHeight = true;
 
-            _hudCoinsTxt = CreateText("HudCoins", topRight.transform, "0", 38, new Color(1f, 0.85f, 0.25f), TextAlignmentOptions.Right);
+            _hudCoinsTxt = CreateText("HudCoins", topRight.transform, "0", 38, new Color(1f, 0.85f, 0.25f), TextAnchor.MiddleRight);
             CreateButton("BtnHudReplay", topRight.transform, "R", catalog?.btnBlue, () => GameManager.Instance?.RestartRun());
             CreateButton("BtnHudPause", topRight.transform, "II", catalog?.btnBlue, () => GameManager.Instance?.SetState(GameState.Paused));
 
-            // Right-edge Vertical Progress Bar with Checkered Flag (Section 7 & 10)
+            // Right-edge Vertical Progress Bar with Checkered Flag
             var progBg = CreateImage("ProgressBarBg", p.transform, catalog?.progressBg);
-            progBg.type = Image.Type.Sliced;
-            SetAnchors(progBg.rectTransform, new Vector2(0.935f, 0.30f), new Vector2(0.975f, 0.78f));
+            progBg.type = catalog?.progressBg != null ? Image.Type.Sliced : Image.Type.Simple;
+            if (progBg.sprite == null) progBg.color = new Color(0.12f, 0.22f, 0.40f, 0.8f);
+            SetAnchors(progBg.rectTransform, new Vector2(0.935f, 0.28f), new Vector2(0.975f, 0.78f));
 
             _progressFillImg = CreateImage("ProgressFill", progBg.transform, catalog?.progressFill);
             _progressFillImg.type = Image.Type.Filled;
             _progressFillImg.fillMethod = Image.FillMethod.Vertical;
             _progressFillImg.fillOrigin = 0;
+            if (_progressFillImg.sprite == null) _progressFillImg.color = new Color(1f, 0.82f, 0.25f);
             Stretch(_progressFillImg.rectTransform);
 
             var flag = CreateImage("CheckeredFlag", progBg.transform, catalog?.flagCheckered);
             SetAnchors(flag.rectTransform, new Vector2(-0.3f, 0.96f), new Vector2(1.3f, 1.12f));
             _progressPctTxt = CreateText("ProgPct", progBg.transform, "0%", 22, Color.white);
-            SetAnchors(_progressPctTxt.rectTransform, new Vector2(-0.8f, -0.10f), new Vector2(1.8f, 0.02f));
+            SetAnchors(_progressPctTxt.rectTransform, new Vector2(-0.9f, -0.10f), new Vector2(1.9f, 0.02f));
 
-            // Active Power-Up circular gauge (left side)
+            // Active Power-Up circular gauge
             _activePowerBadge = new GameObject("PowerBadge", typeof(RectTransform));
             _activePowerBadge.transform.SetParent(p.transform, false);
-            SetAnchors(_activePowerBadge.GetComponent<RectTransform>(), new Vector2(0.03f, 0.68f), new Vector2(0.14f, 0.78f));
+            SetAnchors(_activePowerBadge.GetComponent<RectTransform>(), new Vector2(0.03f, 0.66f), new Vector2(0.14f, 0.77f));
             _activePowerFill = CreateImage("PowerRing", _activePowerBadge.transform, catalog?.btnBlue);
             _activePowerFill.type = Image.Type.Filled;
             _activePowerFill.fillMethod = Image.FillMethod.Radial360;
@@ -272,20 +288,20 @@ namespace ArcticSledRush.UI
             SetAnchors(_activePowerIcon.rectTransform, new Vector2(0.18f, 0.18f), new Vector2(0.82f, 0.82f));
             _activePowerBadge.SetActive(false);
 
-            // Center-top floating toast (Near Miss, Tricks, Perfect Landing)
+            // Center-top floating toast
             _hudToastTxt = CreateText("ToastTxt", p.transform, "", 46, new Color(1f, 0.90f, 0.25f));
             SetAnchors(_hudToastTxt.rectTransform, new Vector2(0.12f, 0.72f), new Vector2(0.88f, 0.83f));
 
-            // 20-second interactive tutorial prompt (bottom, non-blocking)
+            // 20-second interactive tutorial prompt
             _hudTutTxt = CreateText("TutTxt", p.transform, "", 32, Color.white);
-            SetAnchors(_hudTutTxt.rectTransform, new Vector2(0.08f, 0.04f), new Vector2(0.92f, 0.13f));
+            SetAnchors(_hudTutTxt.rectTransform, new Vector2(0.08f, 0.04f), new Vector2(0.92f, 0.14f));
         }
 
         private void BuildPauseScreen()
         {
             var p = CreateScreenPanel(GameState.Paused, true);
-            var card = CreateCenteredCard("PauseCard", p.transform, new Vector2(0.14f, 0.24f), new Vector2(0.86f, 0.76f));
-            CreateText("PauseTitle", card, LocalizationManager.Get("pause"), 54, new Color(0.12f, 0.18f, 0.30f));
+            var card = CreateCenteredCard("PauseCard", p.transform, new Vector2(0.14f, 0.22f), new Vector2(0.86f, 0.78f));
+            CreateText("PauseTitle", card, LocalizationManager.Get("pause"), 54, new Color(0.12f, 0.18f, 0.30f), TextAnchor.MiddleCenter, false);
             CreateButton("BtnResume", card, LocalizationManager.Get("resume"), catalog?.btnGreen, () => GameManager.Instance?.SetState(GameState.Playing));
             CreateButton("BtnRestart", card, LocalizationManager.Get("restart"), catalog?.btnBlue, () => GameManager.Instance?.RestartRun());
             CreateButton("BtnSettings", card, LocalizationManager.Get("settings"), catalog?.btnBlue, () => GameManager.Instance?.SetState(GameState.Settings));
@@ -295,12 +311,12 @@ namespace ArcticSledRush.UI
         private void BuildEndScreen()
         {
             var p = CreateScreenPanel(GameState.GameOver, true);
-            _panels[GameState.Victory] = p; // Shared rich end screen
+            _panels[GameState.Victory] = p;
 
-            var card = CreateCenteredCard("EndCard", p.transform, new Vector2(0.10f, 0.14f), new Vector2(0.90f, 0.86f));
-            _endTitleTxt = CreateText("EndTitle", card, LocalizationManager.Get("gameover"), 56, new Color(0.12f, 0.18f, 0.30f));
-            _endNewRecordBadge = CreateText("NewRecord", card, LocalizationManager.Get("new_record"), 38, new Color(0.92f, 0.22f, 0.24f)).gameObject;
-            _endStatsTxt = CreateText("EndStats", card, "", 36, new Color(0.14f, 0.22f, 0.36f));
+            var card = CreateCenteredCard("EndCard", p.transform, new Vector2(0.10f, 0.12f), new Vector2(0.90f, 0.88f));
+            _endTitleTxt = CreateText("EndTitle", card, LocalizationManager.Get("gameover"), 54, new Color(0.12f, 0.18f, 0.30f), TextAnchor.MiddleCenter, false);
+            _endNewRecordBadge = CreateText("NewRecord", card, LocalizationManager.Get("new_record"), 38, new Color(0.90f, 0.22f, 0.24f), TextAnchor.MiddleCenter, false).gameObject;
+            _endStatsTxt = CreateText("EndStats", card, "", 34, new Color(0.14f, 0.22f, 0.36f), TextAnchor.MiddleCenter, false);
 
             CreateButton("BtnReplay", card, LocalizationManager.Get("replay"), catalog?.btnGreen, () => GameManager.Instance?.RestartRun());
             _reviveBtn = CreateButton("BtnRevive", card, LocalizationManager.Get("revive"), catalog?.btnBlue, () => GameManager.Instance?.TryReviveWithCoins());
@@ -312,7 +328,7 @@ namespace ArcticSledRush.UI
         {
             var p = CreateScreenPanel(GameState.LevelSelect, true);
             var card = CreateCenteredCard("LevelsCard", p.transform, new Vector2(0.05f, 0.06f), new Vector2(0.95f, 0.94f));
-            CreateText("LvlTitle", card, LocalizationManager.Get("levels") + " (1 - 20)", 46, new Color(0.12f, 0.18f, 0.30f));
+            CreateText("LvlTitle", card, LocalizationManager.Get("levels") + " (1 - 20)", 44, new Color(0.12f, 0.18f, 0.30f), TextAnchor.MiddleCenter, false);
 
             var gridGo = new GameObject("LevelGrid", typeof(RectTransform), typeof(GridLayoutGroup), typeof(AdaptiveGridFitter));
             gridGo.transform.SetParent(card, false);
@@ -325,7 +341,6 @@ namespace ArcticSledRush.UI
         private void BuildShopScreen()
         {
             var p = CreateScreenPanel(GameState.Shop, false);
-            // Bottom-half panel so top half displays the rotating 3D penguin & sled preview!
             var card = CreateCenteredCard("ShopCard", p.transform, new Vector2(0.04f, 0.03f), new Vector2(0.96f, 0.58f));
 
             var tabRow = new GameObject("ShopTabs", typeof(RectTransform), typeof(HorizontalLayoutGroup));
@@ -349,7 +364,7 @@ namespace ArcticSledRush.UI
         {
             var p = CreateScreenPanel(GameState.Missions, true);
             var card = CreateCenteredCard("MissionsCard", p.transform, new Vector2(0.06f, 0.08f), new Vector2(0.94f, 0.92f));
-            CreateText("MisTitle", card, LocalizationManager.Get("missions"), 48, new Color(0.12f, 0.18f, 0.30f));
+            CreateText("MisTitle", card, LocalizationManager.Get("missions"), 46, new Color(0.12f, 0.18f, 0.30f), TextAnchor.MiddleCenter, false);
 
             var listGo = new GameObject("MissionsList", typeof(RectTransform), typeof(VerticalLayoutGroup));
             listGo.transform.SetParent(card, false);
@@ -365,7 +380,7 @@ namespace ArcticSledRush.UI
         {
             var p = CreateScreenPanel(GameState.Leaderboard, true);
             var card = CreateCenteredCard("LBCard", p.transform, new Vector2(0.06f, 0.06f), new Vector2(0.94f, 0.94f));
-            CreateText("LBTitle", card, LocalizationManager.Get("leaderboard"), 48, new Color(0.12f, 0.18f, 0.30f));
+            CreateText("LBTitle", card, LocalizationManager.Get("leaderboard"), 46, new Color(0.12f, 0.18f, 0.30f), TextAnchor.MiddleCenter, false);
 
             var tabs = new GameObject("LBTabs", typeof(RectTransform), typeof(HorizontalLayoutGroup));
             tabs.transform.SetParent(card, false);
@@ -389,52 +404,55 @@ namespace ArcticSledRush.UI
         {
             var p = CreateScreenPanel(GameState.Settings, true);
             var card = CreateCenteredCard("SettingsCard", p.transform, new Vector2(0.08f, 0.08f), new Vector2(0.92f, 0.92f));
-            CreateText("SetTitle", card, LocalizationManager.Get("settings"), 48, new Color(0.12f, 0.18f, 0.30f));
+            CreateText("SetTitle", card, LocalizationManager.Get("settings"), 46, new Color(0.12f, 0.18f, 0.30f), TextAnchor.MiddleCenter, false);
 
             var save = SaveSystem.Load();
-            CreateButton("ToggleMusic", card, $"{LocalizationManager.Get("music")}: {(int)(save.musicVolume * 100)}%", catalog?.btnBlue, () =>
+            Text musicTxt = null, sfxTxt = null, vibTxt = null, qualTxt = null, sensTxt = null, langTxt = null;
+
+            musicTxt = CreateButton("ToggleMusic", card, $"{LocalizationManager.Get("music")}: {(int)(save.musicVolume * 100)}%", catalog?.btnBlue, () =>
             {
                 save.musicVolume = save.musicVolume > 0.1f ? 0f : 0.75f;
                 SaveSystem.Save();
-                RebuildSettingsHint();
-            });
-            CreateButton("ToggleSfx", card, $"{LocalizationManager.Get("sfx")}: {(int)(save.sfxVolume * 100)}%", catalog?.btnBlue, () =>
+                if (musicTxt != null) musicTxt.text = $"{LocalizationManager.Get("music")}: {(int)(save.musicVolume * 100)}%";
+            }).GetComponentInChildren<Text>();
+
+            sfxTxt = CreateButton("ToggleSfx", card, $"{LocalizationManager.Get("sfx")}: {(int)(save.sfxVolume * 100)}%", catalog?.btnBlue, () =>
             {
                 save.sfxVolume = save.sfxVolume > 0.1f ? 0f : 0.90f;
                 SaveSystem.Save();
-                RebuildSettingsHint();
-            });
-            CreateButton("ToggleVib", card, $"{LocalizationManager.Get("vibration")}: {(save.vibrationEnabled ? "ON" : "OFF")}", catalog?.btnBlue, () =>
+                if (sfxTxt != null) sfxTxt.text = $"{LocalizationManager.Get("sfx")}: {(int)(save.sfxVolume * 100)}%";
+            }).GetComponentInChildren<Text>();
+
+            vibTxt = CreateButton("ToggleVib", card, $"{LocalizationManager.Get("vibration")}: {(save.vibrationEnabled ? "ON" : "OFF")}", catalog?.btnBlue, () =>
             {
                 save.vibrationEnabled = !save.vibrationEnabled;
                 SaveSystem.Save();
-                RebuildSettingsHint();
-            });
-            CreateButton("CycleQuality", card, $"{LocalizationManager.Get("quality")}: {(QualityTier)save.qualityTier}", catalog?.btnBlue, () =>
+                if (vibTxt != null) vibTxt.text = $"{LocalizationManager.Get("vibration")}: {(save.vibrationEnabled ? "ON" : "OFF")}";
+            }).GetComponentInChildren<Text>();
+
+            qualTxt = CreateButton("CycleQuality", card, $"{LocalizationManager.Get("quality")}: {(QualityTier)save.qualityTier}", catalog?.btnBlue, () =>
             {
                 save.qualityTier = (save.qualityTier + 1) % 4;
                 SaveSystem.Save();
                 ResolutionManager.Instance?.ApplyQualityTier((QualityTier)save.qualityTier);
-                RebuildSettingsHint();
-            });
-            CreateButton("CycleSens", card, $"{LocalizationManager.Get("sensitivity")}: {save.touchSensitivity:0.0}x", catalog?.btnBlue, () =>
+                if (qualTxt != null) qualTxt.text = $"{LocalizationManager.Get("quality")}: {(QualityTier)save.qualityTier}";
+            }).GetComponentInChildren<Text>();
+
+            sensTxt = CreateButton("CycleSens", card, $"{LocalizationManager.Get("sensitivity")}: {save.touchSensitivity:0.0}x", catalog?.btnBlue, () =>
             {
                 save.touchSensitivity = save.touchSensitivity >= 1.5f ? 0.7f : save.touchSensitivity + 0.2f;
                 SaveSystem.Save();
-                RebuildSettingsHint();
-            });
-            CreateButton("ToggleLang", card, $"{LocalizationManager.Get("language")}: {save.language.ToUpper()}", catalog?.btnGreen, () =>
+                if (sensTxt != null) sensTxt.text = $"{LocalizationManager.Get("sensitivity")}: {save.touchSensitivity:0.0}x";
+            }).GetComponentInChildren<Text>();
+
+            langTxt = CreateButton("ToggleLang", card, $"{LocalizationManager.Get("language")}: {save.language.ToUpper()}", catalog?.btnGreen, () =>
             {
                 save.language = save.language == "fr" ? "en" : "fr";
                 SaveSystem.Save();
-                RebuildSettingsHint();
-            });
-            CreateButton("BtnSetBack", card, LocalizationManager.Get("back"), catalog?.btnRed, () => GameManager.Instance?.SetState(GameState.MainMenu));
-        }
+                if (langTxt != null) langTxt.text = $"{LocalizationManager.Get("language")}: {save.language.ToUpper()}";
+            }).GetComponentInChildren<Text>();
 
-        private void RebuildSettingsHint()
-        {
-            ShowToast("OK !");
+            CreateButton("BtnSetBack", card, LocalizationManager.Get("back"), catalog?.btnRed, () => GameManager.Instance?.SetState(GameState.MainMenu));
         }
 
         private void BuildDebugOverlay()
@@ -442,8 +460,8 @@ namespace ArcticSledRush.UI
             _debugPanel = new GameObject("DebugOverlay", typeof(RectTransform), typeof(Image));
             _debugPanel.transform.SetParent(_safeRoot, false);
             _debugPanel.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.72f);
-            SetAnchors(_debugPanel.GetComponent<RectTransform>(), new Vector2(0.01f, 0.02f), new Vector2(0.45f, 0.16f));
-            _debugTxt = CreateText("DebugTxt", _debugPanel.transform, "FPS: 60", 22, Color.green, TextAlignmentOptions.Left);
+            SetAnchors(_debugPanel.GetComponent<RectTransform>(), new Vector2(0.01f, 0.02f), new Vector2(0.50f, 0.16f));
+            _debugTxt = CreateText("DebugTxt", _debugPanel.transform, "FPS: 60", 22, Color.green, TextAnchor.MiddleLeft, false);
             Stretch(_debugTxt.rectTransform);
             _debugPanel.SetActive(false);
         }
@@ -605,10 +623,9 @@ namespace ArcticSledRush.UI
 
         private void RefreshLeaderboard(string period)
         {
-            _lbPeriod = period;
             if (_lbRoot == null) return;
             ClearChildren(_lbRoot);
-            CreateText("LoadingLB", _lbRoot, "...", 30, new Color(0.14f, 0.22f, 0.36f));
+            CreateText("LoadingLB", _lbRoot, "...", 30, new Color(0.14f, 0.22f, 0.36f), TextAnchor.MiddleCenter, false);
 
             LeaderboardService.Instance?.FetchLeaderboard(period, resp =>
             {
@@ -621,7 +638,7 @@ namespace ArcticSledRush.UI
                     var e = resp.top[i];
                     bool isMe = e.pseudo != null && e.pseudo.ToLower() == me;
                     Color col = isMe ? new Color(0.16f, 0.56f, 0.28f) : new Color(0.14f, 0.22f, 0.36f);
-                    CreateText("Row_" + i, _lbRoot, $"#{e.rank}  {e.pseudo}  —  {e.score} pts ({e.distance}m)", 28, col);
+                    CreateText("Row_" + i, _lbRoot, $"#{e.rank}  {e.pseudo}  —  {e.score} pts ({e.distance}m)", 28, col, TextAnchor.MiddleCenter, false);
                 }
             });
         }
@@ -662,7 +679,6 @@ namespace ArcticSledRush.UI
                 if (_progressFillImg != null) _progressFillImg.fillAmount = gm.LevelProgress01;
                 if (_progressPctTxt != null) _progressPctTxt.text = $"{Mathf.FloorToInt(gm.LevelProgress01 * 100f)}%";
 
-                // Interactive 20-second tutorial prompts on first run
                 if (_hudTutTxt != null)
                 {
                     if (!SaveSystem.Load().tutorialCompleted && gm.player != null)
@@ -675,7 +691,6 @@ namespace ArcticSledRush.UI
                     else _hudTutTxt.text = "";
                 }
 
-                // Active power-up gauge
                 if (_activePowerBadge != null && gm.player != null)
                 {
                     PowerUpType shown = PowerUpType.Magnet;
@@ -744,20 +759,28 @@ namespace ArcticSledRush.UI
             return img;
         }
 
-        private TMP_Text CreateText(string name, Transform parent, string text, float maxSize, Color color, TextAlignmentOptions align = TextAlignmentOptions.Center)
+        private Text CreateText(string name, Transform parent, string text, int maxSize, Color color, TextAnchor align = TextAnchor.MiddleCenter, bool addOutline = true)
         {
-            var go = new GameObject(name, typeof(RectTransform), typeof(TextMeshProUGUI));
+            var go = new GameObject(name, typeof(RectTransform), typeof(Text));
             go.transform.SetParent(parent, false);
-            var tmp = go.GetComponent<TextMeshProUGUI>();
-            tmp.text = text;
-            tmp.color = color;
-            tmp.alignment = align;
-            tmp.fontStyle = FontStyles.Bold;
-            tmp.enableAutoSizing = true;
-            tmp.fontSizeMin = 14;
-            tmp.fontSizeMax = maxSize;
-            tmp.textWrappingMode = TextWrappingModes.Normal;
-            return tmp;
+            var txt = go.GetComponent<Text>();
+            txt.font = _uiFont;
+            txt.text = text;
+            txt.color = color;
+            txt.alignment = align;
+            txt.fontStyle = FontStyle.Bold;
+            txt.resizeTextForBestFit = true;
+            txt.resizeTextMinSize = 14;
+            txt.resizeTextMaxSize = maxSize;
+            txt.horizontalOverflow = HorizontalWrapMode.Wrap;
+            txt.verticalOverflow = VerticalWrapMode.Truncate;
+            if (addOutline)
+            {
+                var ol = go.AddComponent<Outline>();
+                ol.effectColor = new Color(0.11f, 0.17f, 0.27f, 0.92f);
+                ol.effectDistance = new Vector2(2f, -2f);
+            }
+            return txt;
         }
 
         private Button CreateButton(string name, Transform parent, string label, Sprite bgSprite, Action onClick)
@@ -765,15 +788,26 @@ namespace ArcticSledRush.UI
             var go = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button));
             go.transform.SetParent(parent, false);
             var img = go.GetComponent<Image>();
-            if (bgSprite != null) { img.sprite = bgSprite; img.type = Image.Type.Sliced; }
-            else img.color = new Color(0.2f, 0.6f, 0.9f, 0.6f);
+            if (bgSprite != null)
+            {
+                img.sprite = bgSprite;
+                img.type = Image.Type.Sliced;
+                img.color = Color.white;
+            }
+            else
+            {
+                img.color = new Color(0.18f, 0.62f, 0.92f, 0.85f);
+            }
 
             var le = go.AddComponent<LayoutElement>();
-            le.minHeight = 68f; // >= 48dp comfortable touch target
+            le.minHeight = 68f;
 
-            var txt = CreateText("Label", go.transform, label, 32, Color.white);
-            Stretch(txt.rectTransform);
-            txt.margin = new Vector4(12, 8, 12, 8);
+            var txt = CreateText("Label", go.transform, label, 30, Color.white);
+            var trt = txt.rectTransform;
+            trt.anchorMin = new Vector2(0.05f, 0.10f);
+            trt.anchorMax = new Vector2(0.95f, 0.90f);
+            trt.offsetMin = Vector2.zero;
+            trt.offsetMax = Vector2.zero;
 
             var btn = go.GetComponent<Button>();
             btn.onClick.AddListener(() =>
