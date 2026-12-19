@@ -1,0 +1,8 @@
+name = "arctic-sled-rush"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "./Deploy"
+
+[[kv_namespaces]]
+binding = "LEADERBOARD_KV"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+preview_id = "REPLACE_WITH_YOUR_PREVIEW_KV_ID"

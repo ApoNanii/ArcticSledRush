@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#8EC9FF" />
+  <title>Arctic Sled Rush</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100dvh; min-height: 100svh;
+      overflow: hidden; background: #8EC9FF; touch-action: none;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+    #unity-container {
+      position: fixed; inset: 0; width: 100vw; height: 100dvh;
+      background: #8EC9FF; overflow: hidden;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+    #unity-canvas { width: 100%; height: 100%; display: block; background: #8EC9FF; }
+    #loading-overlay {
+      position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 18px;
+      background: linear-gradient(180deg, #8EC9FF 0%, #D9EEFF 100%);
+      z-index: 20; transition: opacity 0.35s ease;
+    }
+    #loading-title {
+      font-size: clamp(28px, 6vw, 56px); font-weight: 900; color: #FFFFFF;
+      text-shadow: 0 4px 0 #1E2B45, 0 8px 18px rgba(30,43,69,0.35);
+      letter-spacing: 1px; text-align: center; padding: 0 16px;
+    }
+    #progress-wrap {
+      width: min(360px, 78vw); height: 22px; background: rgba(30,43,69,0.28);
+      border-radius: 999px; border: 3px solid #FFFFFF; overflow: hidden;
+    }
+    #progress-bar {
+      width: 0%; height: 100%; background: linear-gradient(90deg, #2FA85A, #FFD23F);
+      transition: width 0.12s linear;
+    }
+    #loading-tip { color: #1E2B45; font-weight: 700; font-size: clamp(13px, 2.5vw, 18px); text-align: center; padding: 0 20px; }
+    #btn-fullscreen {
+      position: fixed; right: max(10px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom));
+      z-index: 15; background: rgba(30,43,69,0.55); color: #FFF; border: 2px solid #FFF;
+      border-radius: 12px; padding: 8px 12px; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    #webgl-error {
+      display: none; position: fixed; inset: 0; z-index: 30; background: #8EC9FF;
+      color: #1E2B45; align-items: center; justify-content: center; text-align: center; padding: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div id="unity-container">
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+  </div>
+
+  <div id="loading-overlay">
+    <div id="loading-title">ARCTIC SLED RUSH</div>
+    <div id="progress-wrap"><div id="progress-bar"></div></div>
+    <div id="loading-tip">Chargement de la piste enneigée...</div>
+  </div>
+
+  <button id="btn-fullscreen" aria-label="Plein écran">⛶</button>
+
+  <div id="webgl-error">
+    <div>
+      <h2>WebGL non supporté</h2>
+      <p>Votre navigateur ne supporte pas WebGL2. Essayez Chrome, Safari, Edge ou Firefox à jour.</p>
+    </div>
+  </div>
+
+  <script src="Build/{{{ LOADER_FILENAME }}}"></script>
+  <script>
+    (function () {
+      const canvas = document.getElementById("unity-canvas");
+      const overlay = document.getElementById("loading-overlay");
+      const bar = document.getElementById("progress-bar");
+      const fsBtn = document.getElementById("btn-fullscreen");
+
+      // Prevent pinch-zoom & elastic scroll on iOS/Android
+      document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
+      document.addEventListener("dblclick", (e) => e.preventDefault(), { passive: false });
+
+      // WebGL support check
+      const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
+      if (!gl) {
+        document.getElementById("webgl-error").style.display = "flex";
+        overlay.style.display = "none";
+        return;
+      }
+
+      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+      function computeDpr() {
+        const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 2 : 2);
+        const maxSide = isMobile ? 2560 : 3840;
+        const w = window.innerWidth * dpr;
+        const h = window.innerHeight * dpr;
+        const scale = Math.max(w, h) > maxSide ? maxSide / Math.max(w, h) : 1;
+        return dpr * scale;
+      }
+
+      const config = {
+        dataUrl: "Build/{{{ DATA_FILENAME }}}",
+        frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+        codeUrl: "Build/{{{ CODE_FILENAME }}}",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "{{{ COMPANY_NAME }}}",
+        productName: "{{{ PRODUCT_NAME }}}",
+        productVersion: "{{{ PRODUCT_VERSION }}}",
+        devicePixelRatio: computeDpr(),
+      };
+
+      createUnityInstance(canvas, config, (progress) => {
+        bar.style.width = Math.round(progress * 100) + "%";
+      }).then((unityInstance) => {
+        overlay.style.opacity = "0";
+        setTimeout(() => { overlay.style.display = "none"; }, 360);
+
+        const onResize = () => {
+          canvas.style.width = window.innerWidth + "px";
+          canvas.style.height = window.innerHeight + "px";
+        };
+        window.addEventListener("resize", onResize);
+        window.addEventListener("orientationchange", () => setTimeout(onResize, 120));
+
+        fsBtn.addEventListener("click", () => {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.().catch(() => {});
+          } else {
+            document.exitFullscreen?.().catch(() => {});
+          }
+        });
+      }).catch((err) => {
+        document.getElementById("loading-tip").textContent = "Erreur de chargement : " + err;
+      });
+    })();
+  </script>
+</body>
+</html>

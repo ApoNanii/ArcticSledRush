@@ -1,0 +1,9 @@
+{
+  "name": "Arctic Sled Rush",
+  "short_name": "Arctic Sled",
+  "start_url": "/",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#8EC9FF",
+  "theme_color": "#8EC9FF"
+}

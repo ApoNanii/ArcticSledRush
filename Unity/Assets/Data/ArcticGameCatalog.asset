@@ -1,0 +1,1223 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 0}
+  m_Name: ArcticGameCatalog
+  m_EditorClassIdentifier: Assembly-CSharp:ArcticSledRush.Data:ArcticGameCatalogSO
+  startSpeed: 20
+  maxSpeed: 55
+  distanceToMaxSpeed: 2200
+  speedCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  heroRigPrefab: {fileID: 919132149155446097, guid: 17fde206342db1844bd5f01363d30bea, type: 3}
+  skins:
+  - id: skin_classic
+    nameFr: Classique
+    nameEn: Classic
+    priceCoins: 0
+    rarity: 0
+    modelPrefab: {fileID: 919132149155446097, guid: b8d421729f944bd48bae5505d35db926, type: 3}
+    cardSprite: {fileID: 21300000, guid: 0a6de62343002cf4e8463f42e4bf06fc, type: 3}
+  - id: skin_polar
+    nameFr: Polaire
+    nameEn: Polar
+    priceCoins: 250
+    rarity: 0
+    modelPrefab: {fileID: 919132149155446097, guid: b26e746ab35d610439a1258aff6b9df9, type: 3}
+    cardSprite: {fileID: 21300000, guid: 18c32328fdd47c34ca7e560f66adbf07, type: 3}
+  - id: skin_ninja
+    nameFr: Ninja
+    nameEn: Ninja
+    priceCoins: 450
+    rarity: 1
+    modelPrefab: {fileID: 919132149155446097, guid: a90f29f2f9a664945bf61c11fe68dfef, type: 3}
+    cardSprite: {fileID: 21300000, guid: d870a55f09629e349a5d48f958bf1c9b, type: 3}
+  - id: skin_astronaut
+    nameFr: Astronaute
+    nameEn: Astronaut
+    priceCoins: 650
+    rarity: 1
+    modelPrefab: {fileID: 919132149155446097, guid: 42606a18fef281e4b8fa68bea55206c8, type: 3}
+    cardSprite: {fileID: 21300000, guid: dd6517c9a00bd254686fa3cab74a9d2a, type: 3}
+  - id: skin_pirate
+    nameFr: Pirate
+    nameEn: Pirate
+    priceCoins: 850
+    rarity: 2
+    modelPrefab: {fileID: 919132149155446097, guid: b680e1f1930465040bbaea0d03833f69, type: 3}
+    cardSprite: {fileID: 21300000, guid: 9804426f45d12bd408b298ce1921ebd9, type: 3}
+  - id: skin_elf
+    nameFr: "Lutin de No\xEBl"
+    nameEn: Christmas Elf
+    priceCoins: 1000
+    rarity: 2
+    modelPrefab: {fileID: 919132149155446097, guid: e5396f708eafd894eb4a81184133a10e, type: 3}
+    cardSprite: {fileID: 21300000, guid: b6e529b8b6399e14c8bfac17180bbbf7, type: 3}
+  - id: skin_robot
+    nameFr: Robot
+    nameEn: Robot
+    priceCoins: 1400
+    rarity: 3
+    modelPrefab: {fileID: 919132149155446097, guid: a4f8b9827a2ead94cad5c4933142da59, type: 3}
+    cardSprite: {fileID: 21300000, guid: f1c8467a44866f1409051ceea1ac479b, type: 3}
+  - id: skin_unicorn
+    nameFr: Licorne
+    nameEn: Unicorn
+    priceCoins: 1800
+    rarity: 3
+    modelPrefab: {fileID: 919132149155446097, guid: 7513be93b7f537342b8b0e40f4a29d7e, type: 3}
+    cardSprite: {fileID: 21300000, guid: 02d48c39a02345643b1708de609df1e7, type: 3}
+  sleds:
+  - id: sled_green_rocket
+    nameFr: "Fus\xE9es Verte"
+    nameEn: Green Rocket
+    priceCoins: 0
+    rarity: 0
+    modelPrefab: {fileID: 919132149155446097, guid: 9796447bf14ab5f4290522fa4568cbb6, type: 3}
+    cardSprite: {fileID: 21300000, guid: f18c616344f154f449d464265ed24e00, type: 3}
+  - id: sled_pink
+    nameFr: "Bou\xE9e Rose"
+    nameEn: Pink Tube
+    priceCoins: 300
+    rarity: 0
+    modelPrefab: {fileID: 919132149155446097, guid: f0f232968e65af343a019a9841c3d5eb, type: 3}
+    cardSprite: {fileID: 21300000, guid: a5147f739a82b59459ae7ed0db831922, type: 3}
+  - id: sled_blue
+    nameFr: Luge Bleue
+    nameEn: Blue Toboggan
+    priceCoins: 500
+    rarity: 1
+    modelPrefab: {fileID: 919132149155446097, guid: 3e5fd0f6fe2ee4847a8e746a33f8299d, type: 3}
+    cardSprite: {fileID: 21300000, guid: 0ff80ed80acc3f74795863e1bfe1fbaf, type: 3}
+  - id: sled_flame
+    nameFr: Flamme
+    nameEn: Flame Racer
+    priceCoins: 750
+    rarity: 1
+    modelPrefab: {fileID: 919132149155446097, guid: 1e402f45835865444a4d68b2f18a23c0, type: 3}
+    cardSprite: {fileID: 21300000, guid: bdf04ff939029cb4bb3cb9f47a45a632, type: 3}
+  - id: sled_gold
+    nameFr: "Dor\xE9e"
+    nameEn: Royal Gold
+    priceCoins: 1200
+    rarity: 2
+    modelPrefab: {fileID: 919132149155446097, guid: ecaab78a117ed5248835e3923aac4e77, type: 3}
+    cardSprite: {fileID: 21300000, guid: eefef610729e4c34ab68050e13acef89, type: 3}
+  - id: sled_rainbow
+    nameFr: Arc-en-ciel
+    nameEn: Rainbow
+    priceCoins: 1500
+    rarity: 2
+    modelPrefab: {fileID: 919132149155446097, guid: 021405b684ac49d49a752361f5fa2f3d, type: 3}
+    cardSprite: {fileID: 21300000, guid: 0f7eda079382cf646817a6d10bdbe8f0, type: 3}
+  - id: sled_pumpkin
+    nameFr: Citrouille
+    nameEn: Pumpkin
+    priceCoins: 1700
+    rarity: 3
+    modelPrefab: {fileID: 919132149155446097, guid: 5017cf718474c82488504540e8109825, type: 3}
+    cardSprite: {fileID: 21300000, guid: 2c2ad20b554c46343917aa5991c68b5c, type: 3}
+  - id: sled_christmas_tree
+    nameFr: "Sapin de No\xEBl"
+    nameEn: Christmas Tree
+    priceCoins: 2000
+    rarity: 3
+    modelPrefab: {fileID: 919132149155446097, guid: 92faefa13f6a0204192520aa57f8e85e, type: 3}
+    cardSprite: {fileID: 21300000, guid: edc44bb2c70d2f94883d2962f29c91f9, type: 3}
+  accessories:
+  - id: acc_santa_hat
+    nameFr: "Bonnet de No\xEBl"
+    nameEn: Santa Hat
+    priceCoins: 0
+    rarity: 0
+    modelPrefab: {fileID: 919132149155446097, guid: df496aea48c3d414fb7672f3add050a0, type: 3}
+    cardSprite: {fileID: 21300000, guid: 5f809e10d79a469478d2adbef0ddf3a5, type: 3}
+  - id: acc_red_scarf
+    nameFr: "\xC9charpe Rouge"
+    nameEn: Red Scarf
+    priceCoins: 200
+    rarity: 0
+    modelPrefab: {fileID: 919132149155446097, guid: 34da52184707f984282f3f07bfed7b8b, type: 3}
+    cardSprite: {fileID: 21300000, guid: 9ecc19420c8727d40b76e733e3f05767, type: 3}
+  - id: acc_ski_goggles
+    nameFr: Lunettes Ski
+    nameEn: Ski Goggles
+    priceCoins: 350
+    rarity: 1
+    modelPrefab: {fileID: 919132149155446097, guid: 9d7e2f9e9924a3b4b9c22de1fe83e0df, type: 3}
+    cardSprite: {fileID: 21300000, guid: e2b6eb6af9783df44a6b8021c5b5c963, type: 3}
+  - id: acc_helmet
+    nameFr: Casque
+    nameEn: Helmet
+    priceCoins: 500
+    rarity: 1
+    modelPrefab: {fileID: 919132149155446097, guid: 927a360299a9aaf40971402df9f5ab9c, type: 3}
+    cardSprite: {fileID: 21300000, guid: e2b6eb6af9783df44a6b8021c5b5c963, type: 3}
+  - id: acc_crown
+    nameFr: Couronne
+    nameEn: Crown
+    priceCoins: 900
+    rarity: 3
+    modelPrefab: {fileID: 919132149155446097, guid: 275308589f0700540a7242b9c5a78f3b, type: 3}
+    cardSprite: {fileID: 21300000, guid: cf135234669fdc94cb21d56e0728d748, type: 3}
+  - id: acc_cape
+    nameFr: Cape
+    nameEn: Cape
+    priceCoins: 700
+    rarity: 2
+    modelPrefab: {fileID: 919132149155446097, guid: 27db07bc432526e439c21e4434aa6052, type: 3}
+    cardSprite: {fileID: 21300000, guid: eb0ec97528b4fc946b28e46c6fef6278, type: 3}
+  powerUps:
+  - type: 0
+    nameFr: Aimant
+    nameEn: Magnet
+    baseDuration: 8
+    durationPerLevel: 1.5
+    baseUpgradeCost: 200
+    accentColor: {r: 0, g: 1, b: 1, a: 1}
+    pickupPrefab: {fileID: 919132149155446097, guid: f1f23a271192c9040b12664904d56ddb, type: 3}
+    icon: {fileID: 21300000, guid: d946b3b6d1198724094d84f49d15d4d3, type: 3}
+  - type: 1
+    nameFr: Bouclier
+    nameEn: Shield
+    baseDuration: 8
+    durationPerLevel: 1.5
+    baseUpgradeCost: 200
+    accentColor: {r: 0, g: 1, b: 1, a: 1}
+    pickupPrefab: {fileID: 919132149155446097, guid: 5adb15d3f76949841ad3b93e0f616dbe, type: 3}
+    icon: {fileID: 21300000, guid: e2b6eb6af9783df44a6b8021c5b5c963, type: 3}
+  - type: 2
+    nameFr: "Turbo-Fus\xE9es"
+    nameEn: Rocket Turbo
+    baseDuration: 8
+    durationPerLevel: 1.5
+    baseUpgradeCost: 200
+    accentColor: {r: 0, g: 1, b: 1, a: 1}
+    pickupPrefab: {fileID: 919132149155446097, guid: 4e3447643ff691d4cb62cefb4ce58093, type: 3}
+    icon: {fileID: 21300000, guid: eb0ec97528b4fc946b28e46c6fef6278, type: 3}
+  - type: 3
+    nameFr: Double Score
+    nameEn: 2x Score
+    baseDuration: 8
+    durationPerLevel: 1.5
+    baseUpgradeCost: 200
+    accentColor: {r: 0, g: 1, b: 1, a: 1}
+    pickupPrefab: {fileID: 919132149155446097, guid: 1018eec7f3f3a904c8a69c6d1e5ccdf5, type: 3}
+    icon: {fileID: 21300000, guid: 5f809e10d79a469478d2adbef0ddf3a5, type: 3}
+  - type: 4
+    nameFr: Saut Auto
+    nameEn: Auto Jump
+    baseDuration: 8
+    durationPerLevel: 1.5
+    baseUpgradeCost: 200
+    accentColor: {r: 0, g: 1, b: 1, a: 1}
+    pickupPrefab: {fileID: 919132149155446097, guid: a1e6f5cd6652d4140a57ef587e3f6915, type: 3}
+    icon: {fileID: 21300000, guid: 5f809e10d79a469478d2adbef0ddf3a5, type: 3}
+  - type: 5
+    nameFr: "G\xE9ant"
+    nameEn: Giant
+    baseDuration: 8
+    durationPerLevel: 1.5
+    baseUpgradeCost: 200
+    accentColor: {r: 0, g: 1, b: 1, a: 1}
+    pickupPrefab: {fileID: 919132149155446097, guid: 718ad1046523ef1419b2ce9f7937173d, type: 3}
+    icon: {fileID: 21300000, guid: cf135234669fdc94cb21d56e0728d748, type: 3}
+  - type: 6
+    nameFr: "Fant\xF4me"
+    nameEn: Ghost
+    baseDuration: 8
+    durationPerLevel: 1.5
+    baseUpgradeCost: 200
+    accentColor: {r: 0, g: 1, b: 1, a: 1}
+    pickupPrefab: {fileID: 919132149155446097, guid: 840cbec8eda52224994c1c8cd832678e, type: 3}
+    icon: {fileID: 21300000, guid: e2b6eb6af9783df44a6b8021c5b5c963, type: 3}
+  biomes:
+  - type: 0
+    nameFr: Ville
+    nameEn: City
+    skyboxMaterial: {fileID: 2100000, guid: 5f8c407853cd4d74cb031aa639ec96a4, type: 2}
+    fogColor: {r: 0.62, g: 0.83, b: 1, a: 1}
+    fogDensity: 0.0075
+    sunColor: {r: 1, g: 0.98, b: 0.92, a: 1}
+    sunIntensity: 1.25
+    ambientSky: {r: 0.66, g: 0.85, b: 1, a: 1}
+    snowDensityMultiplier: 1
+    christmasEventProps: 0
+    musicClip: {fileID: 8300000, guid: 2cbb75604b95ca745abfcfb272a13d7c, type: 3}
+    sideDecorPrefabs:
+    - {fileID: 919132149155446097, guid: cd3e0ce837fb7c948a234880de7c2c2f, type: 3}
+    - {fileID: 919132149155446097, guid: 53e5feb1a8d274c479770817177a6a90, type: 3}
+    - {fileID: 919132149155446097, guid: 0592a3491ac20904f97eb63df344b153, type: 3}
+    overheadDecorPrefabs:
+    - {fileID: 919132149155446097, guid: 95633784ebdeee14692ed73357ad1bcf, type: 3}
+    - {fileID: 919132149155446097, guid: d8ef4b6840161b744a45351965e44763, type: 3}
+  - type: 1
+    nameFr: "For\xEAt de No\xEBl"
+    nameEn: Christmas Forest
+    skyboxMaterial: {fileID: 2100000, guid: d678423b6420be44cba3d61bea720508, type: 2}
+    fogColor: {r: 0.95, g: 0.78, b: 0.86, a: 1}
+    fogDensity: 0.0085
+    sunColor: {r: 1, g: 0.9, b: 0.86, a: 1}
+    sunIntensity: 1.15
+    ambientSky: {r: 0.66, g: 0.85, b: 1, a: 1}
+    snowDensityMultiplier: 1.4
+    christmasEventProps: 1
+    musicClip: {fileID: 8300000, guid: 3c818fd5a28ed8a4395344be91fa2ea9, type: 3}
+    sideDecorPrefabs:
+    - {fileID: 919132149155446097, guid: 22a945326b9bb0746990093b7aa71276, type: 3}
+    - {fileID: 919132149155446097, guid: 37e055a91c6e7634a8cda7864ea04b9b, type: 3}
+    overheadDecorPrefabs:
+    - {fileID: 919132149155446097, guid: 4748fb661eee70a49b73fd57eaf98e02, type: 3}
+  - type: 2
+    nameFr: Montagne
+    nameEn: Mountain
+    skyboxMaterial: {fileID: 2100000, guid: 8d80ecc0d414f254faaeb32c88e6f0ee, type: 2}
+    fogColor: {r: 0.92, g: 0.72, b: 0.68, a: 1}
+    fogDensity: 0.008
+    sunColor: {r: 1, g: 0.84, b: 0.68, a: 1}
+    sunIntensity: 1.2
+    ambientSky: {r: 0.66, g: 0.85, b: 1, a: 1}
+    snowDensityMultiplier: 1
+    christmasEventProps: 0
+    musicClip: {fileID: 8300000, guid: e547ecc02e5a8d04c9121551e5e3f114, type: 3}
+    sideDecorPrefabs:
+    - {fileID: 919132149155446097, guid: 7e4f254e8d7446b49a29beb539006120, type: 3}
+    - {fileID: 919132149155446097, guid: 536086c1773e7de4bb9a25aca6da3cf3, type: 3}
+    - {fileID: 919132149155446097, guid: 813dd922827b14c4a899f3cca7548a70, type: 3}
+    overheadDecorPrefabs:
+    - {fileID: 919132149155446097, guid: 6aaac068a83142346aea2cc314cfe149, type: 3}
+  - type: 3
+    nameFr: "Village de No\xEBl"
+    nameEn: Christmas Village
+    skyboxMaterial: {fileID: 2100000, guid: ffb2a5255f37e9b46a85648c92d406d3, type: 2}
+    fogColor: {r: 0.18, g: 0.28, b: 0.52, a: 1}
+    fogDensity: 0.007
+    sunColor: {r: 0.82, g: 0.92, b: 1, a: 1}
+    sunIntensity: 1.05
+    ambientSky: {r: 0.66, g: 0.85, b: 1, a: 1}
+    snowDensityMultiplier: 1.6
+    christmasEventProps: 1
+    musicClip: {fileID: 8300000, guid: 78819c726b467a64587f61c206ea155e, type: 3}
+    sideDecorPrefabs:
+    - {fileID: 919132149155446097, guid: 69372908c68f94c498887e109694f4d1, type: 3}
+    - {fileID: 919132149155446097, guid: c26aeeb35ad3c6e47a4bb93c52b5be1c, type: 3}
+    - {fileID: 919132149155446097, guid: 1f20658b2c5938c4cb9b8f484668c1e6, type: 3}
+    - {fileID: 919132149155446097, guid: 2575fc99430489146a4f28a416f0f5fb, type: 3}
+    - {fileID: 919132149155446097, guid: 4326ace9eadd3fe48a87801985f57c26, type: 3}
+    overheadDecorPrefabs:
+    - {fileID: 919132149155446097, guid: 4748fb661eee70a49b73fd57eaf98e02, type: 3}
+  - type: 4
+    nameFr: Glace
+    nameEn: Ice Tundra
+    skyboxMaterial: {fileID: 2100000, guid: 90322b3096adeec4293a802c6d2338ed, type: 2}
+    fogColor: {r: 0.54, g: 0.82, b: 0.98, a: 1}
+    fogDensity: 0.009
+    sunColor: {r: 0.88, g: 0.96, b: 1, a: 1}
+    sunIntensity: 1.3
+    ambientSky: {r: 0.66, g: 0.85, b: 1, a: 1}
+    snowDensityMultiplier: 1.8
+    christmasEventProps: 0
+    musicClip: {fileID: 8300000, guid: a31278ad2a9fa8345bc8bbb0de295e31, type: 3}
+    sideDecorPrefabs:
+    - {fileID: 919132149155446097, guid: fb277c0337e6c2645aed54905cbaed2b, type: 3}
+    - {fileID: 919132149155446097, guid: e870e86a1942bfa48a568a19ebd42292, type: 3}
+    overheadDecorPrefabs:
+    - {fileID: 919132149155446097, guid: 57a739701fb05544ca1104c097c91366, type: 3}
+  levels:
+  - levelNumber: 1
+    biome: 0
+    goalType: 0
+    targetValue: 10
+    levelLengthMeters: 450
+    rewardCoins: 100
+    difficultyWeight: 0
+  - levelNumber: 2
+    biome: 1
+    goalType: 1
+    targetValue: 15
+    levelLengthMeters: 540
+    rewardCoins: 125
+    difficultyWeight: 0.05263158
+  - levelNumber: 3
+    biome: 2
+    goalType: 2
+    targetValue: 20
+    levelLengthMeters: 630
+    rewardCoins: 150
+    difficultyWeight: 0.10526316
+  - levelNumber: 4
+    biome: 3
+    goalType: 3
+    targetValue: 25
+    levelLengthMeters: 720
+    rewardCoins: 175
+    difficultyWeight: 0.15789473
+  - levelNumber: 5
+    biome: 4
+    goalType: 0
+    targetValue: 30
+    levelLengthMeters: 810
+    rewardCoins: 200
+    difficultyWeight: 0.21052632
+  - levelNumber: 6
+    biome: 0
+    goalType: 1
+    targetValue: 35
+    levelLengthMeters: 900
+    rewardCoins: 225
+    difficultyWeight: 0.2631579
+  - levelNumber: 7
+    biome: 1
+    goalType: 2
+    targetValue: 40
+    levelLengthMeters: 990
+    rewardCoins: 250
+    difficultyWeight: 0.31578946
+  - levelNumber: 8
+    biome: 2
+    goalType: 3
+    targetValue: 45
+    levelLengthMeters: 1080
+    rewardCoins: 275
+    difficultyWeight: 0.36842105
+  - levelNumber: 9
+    biome: 3
+    goalType: 0
+    targetValue: 50
+    levelLengthMeters: 1170
+    rewardCoins: 300
+    difficultyWeight: 0.42105263
+  - levelNumber: 10
+    biome: 4
+    goalType: 1
+    targetValue: 55
+    levelLengthMeters: 1260
+    rewardCoins: 325
+    difficultyWeight: 0.47368422
+  - levelNumber: 11
+    biome: 0
+    goalType: 2
+    targetValue: 60
+    levelLengthMeters: 1350
+    rewardCoins: 350
+    difficultyWeight: 0.5263158
+  - levelNumber: 12
+    biome: 1
+    goalType: 3
+    targetValue: 65
+    levelLengthMeters: 1440
+    rewardCoins: 375
+    difficultyWeight: 0.57894737
+  - levelNumber: 13
+    biome: 2
+    goalType: 0
+    targetValue: 70
+    levelLengthMeters: 1530
+    rewardCoins: 400
+    difficultyWeight: 0.6315789
+  - levelNumber: 14
+    biome: 3
+    goalType: 1
+    targetValue: 75
+    levelLengthMeters: 1620
+    rewardCoins: 425
+    difficultyWeight: 0.68421054
+  - levelNumber: 15
+    biome: 4
+    goalType: 2
+    targetValue: 80
+    levelLengthMeters: 1710
+    rewardCoins: 450
+    difficultyWeight: 0.7368421
+  - levelNumber: 16
+    biome: 0
+    goalType: 3
+    targetValue: 85
+    levelLengthMeters: 1800
+    rewardCoins: 475
+    difficultyWeight: 0.7894737
+  - levelNumber: 17
+    biome: 1
+    goalType: 0
+    targetValue: 90
+    levelLengthMeters: 1890
+    rewardCoins: 500
+    difficultyWeight: 0.84210527
+  - levelNumber: 18
+    biome: 2
+    goalType: 1
+    targetValue: 95
+    levelLengthMeters: 1980
+    rewardCoins: 525
+    difficultyWeight: 0.8947368
+  - levelNumber: 19
+    biome: 3
+    goalType: 2
+    targetValue: 100
+    levelLengthMeters: 2070
+    rewardCoins: 550
+    difficultyWeight: 0.94736844
+  - levelNumber: 20
+    biome: 4
+    goalType: 3
+    targetValue: 105
+    levelLengthMeters: 2160
+    rewardCoins: 575
+    difficultyWeight: 1
+  trackModules:
+  - {fileID: 919132149155446097, guid: 1ce8da6fdfa67354995aa0a3551aa3d0, type: 3}
+  - {fileID: 919132149155446097, guid: 8d0553ec3f70f764d870d9627c7dddde, type: 3}
+  - {fileID: 919132149155446097, guid: a896b8d9a70caa345aab4ee2928a8ef7, type: 3}
+  - {fileID: 919132149155446097, guid: 9ee6580f561bd174f8873d06fd614c69, type: 3}
+  - {fileID: 919132149155446097, guid: 0f1f516410ce09c4dab7ce0887b13927, type: 3}
+  - {fileID: 919132149155446097, guid: 75ec02aa3cd57374fabca19048db79cd, type: 3}
+  - {fileID: 919132149155446097, guid: 71754992b4f8bb641806e5b92702f04c, type: 3}
+  - {fileID: 919132149155446097, guid: acdd9dfbcadf6a147ab713380c29b5f5, type: 3}
+  coinPrefab: {fileID: 919132149155446097, guid: f7ddc515da68e91438e5628cf268fc6d, type: 3}
+  bigCoinPrefab: {fileID: 919132149155446097, guid: cd68d9505d0ebb943bd0c87d906dce2f, type: 3}
+  mysteryGiftPrefab: {fileID: 919132149155446097, guid: ae1711151f88c8c43abf2cf8073a6740, type: 3}
+  starPrefab: {fileID: 919132149155446097, guid: b672939c19849fc43bfd353f19356b36, type: 3}
+  gemPrefab: {fileID: 919132149155446097, guid: 2e7f50e776954144c8f845806bb63df8, type: 3}
+  obstaclePrefabs:
+  - {fileID: 0}
+  - {fileID: 919132149155446097, guid: fd07e7f1f1bcd1f49b1d4e2f6744503d, type: 3}
+  - {fileID: 919132149155446097, guid: ea6c2fd6f26bce04a9736ea565c30ba4, type: 3}
+  - {fileID: 919132149155446097, guid: dcd6dc1bd232c844a9580c99f777355c, type: 3}
+  - {fileID: 919132149155446097, guid: c65bbb31e932afb42ac9c2435fe14083, type: 3}
+  - {fileID: 919132149155446097, guid: 60011ad27c29b7c45b1ff7a27809975d, type: 3}
+  - {fileID: 919132149155446097, guid: 289706ba402eaef46a870bceca26aba5, type: 3}
+  - {fileID: 919132149155446097, guid: 7fe297e5fa9045b489c17048b0bf456b, type: 3}
+  - {fileID: 919132149155446097, guid: 966c35b20d68a3c418b450fda8fad5bb, type: 3}
+  - {fileID: 919132149155446097, guid: 43b32c54fe2adb640a09e75ce240fae5, type: 3}
+  - {fileID: 919132149155446097, guid: a7d131454bf421f409a8bc2d43e87651, type: 3}
+  - {fileID: 919132149155446097, guid: 9027e56744a5f3a46ae347d1193dc57a, type: 3}
+  - {fileID: 919132149155446097, guid: 7f8948b2e23dd374d8e9297f035539ef, type: 3}
+  - {fileID: 919132149155446097, guid: d3067f7a64117294e9e760d9f4b3e97a, type: 3}
+  - {fileID: 919132149155446097, guid: c462f9ed900a3954191fabbfd16dbfe2, type: 3}
+  - {fileID: 919132149155446097, guid: 238d0b4fc8badd74b99e4b7a25b8a2bb, type: 3}
+  - {fileID: 919132149155446097, guid: 4a1f03551d028d145b293f2dd5729501, type: 3}
+  - {fileID: 919132149155446097, guid: 09c5c33f2f831614884adfd5efcf5cbb, type: 3}
+  - {fileID: 919132149155446097, guid: c295c07d970db114b8e6240225b008fe, type: 3}
+  - {fileID: 919132149155446097, guid: e09ecc1befc3d9547ad49de6f655d7c4, type: 3}
+  - {fileID: 919132149155446097, guid: 636d128f749abf645a9acafe66785064, type: 3}
+  - {fileID: 919132149155446097, guid: 57ce7b6edcc6b68488c793af6dec8021, type: 3}
+  - {fileID: 919132149155446097, guid: 08ef24322f8fa8845bec09dabd7fd453, type: 3}
+  - {fileID: 919132149155446097, guid: b06b503de25dcd348add5f0b4cf4ca4d, type: 3}
+  - {fileID: 919132149155446097, guid: 2bc0d63493ab42e458abeccc5df157a5, type: 3}
+  - {fileID: 919132149155446097, guid: d1d923678d6c78d4d995c2df887c530d, type: 3}
+  - {fileID: 919132149155446097, guid: 37e055a91c6e7634a8cda7864ea04b9b, type: 3}
+  - {fileID: 919132149155446097, guid: dcd6dc1bd232c844a9580c99f777355c, type: 3}
+  patterns:
+  - patternId: PAT_01
+    difficultyTier: 1
+    slots:
+    - lane: -1
+      zOffset: 8
+      kind: 10
+      isMoving: 0
+    - lane: 1
+      zOffset: 8
+      kind: 2
+      isMoving: 0
+  - patternId: PAT_02
+    difficultyTier: 1
+    slots:
+    - lane: -1
+      zOffset: 8
+      kind: 5
+      isMoving: 0
+  - patternId: PAT_03
+    difficultyTier: 1
+    slots:
+    - lane: 0
+      zOffset: 8
+      kind: 14
+      isMoving: 0
+  - patternId: PAT_04
+    difficultyTier: 1
+    slots:
+    - lane: 1
+      zOffset: 8
+      kind: 26
+      isMoving: 0
+  - patternId: PAT_05
+    difficultyTier: 1
+    slots:
+    - lane: -1
+      zOffset: 8
+      kind: 13
+      isMoving: 0
+    - lane: 0
+      zOffset: 8
+      kind: 10
+      isMoving: 0
+  - patternId: PAT_06
+    difficultyTier: 1
+    slots:
+    - lane: 0
+      zOffset: 8
+      kind: 1
+      isMoving: 0
+  - patternId: PAT_07
+    difficultyTier: 1
+    slots:
+    - lane: 1
+      zOffset: 8
+      kind: 4
+      isMoving: 0
+  - patternId: PAT_08
+    difficultyTier: 1
+    slots:
+    - lane: -1
+      zOffset: 8
+      kind: 3
+      isMoving: 0
+    - lane: 0
+      zOffset: 10
+      kind: 12
+      isMoving: 0
+  - patternId: PAT_09
+    difficultyTier: 1
+    slots:
+    - lane: 0
+      zOffset: 8
+      kind: 5
+      isMoving: 0
+    - lane: 1
+      zOffset: 8
+      kind: 10
+      isMoving: 0
+  - patternId: PAT_10
+    difficultyTier: 1
+    slots:
+    - lane: 1
+      zOffset: 8
+      kind: 14
+      isMoving: 0
+  - patternId: PAT_11
+    difficultyTier: 2
+    slots:
+    - lane: -1
+      zOffset: 8
+      kind: 2
+      isMoving: 0
+    - lane: 1
+      zOffset: 8
+      kind: 13
+      isMoving: 0
+    - lane: 1
+      zOffset: 20
+      kind: 11
+      isMoving: 0
+  - patternId: PAT_12
+    difficultyTier: 2
+    slots:
+    - lane: -1
+      zOffset: 8
+      kind: 21
+      isMoving: 0
+    - lane: 0
+      zOffset: 8
+      kind: 13
+      isMoving: 0
+  - patternId: PAT_13
+    difficultyTier: 2
+    slots:
+    - lane: -1
+      zOffset: 8
+      kind: 10
+      isMoving: 0
+    - lane: 0
+      zOffset: 8
+      kind: 23
+      isMoving: 0
+    - lane: 1
+      zOffset: 8
+      kind: 1
+      isMoving: 0
+  - patternId: PAT_14
+    difficultyTier: 2
+    slots:
+    - lane: -1
+      zOffset: 8
+      kind: 23
+      isMoving: 0
+    - lane: 1
+      zOffset: 8
+      kind: 25
+      isMoving: 0
+  - patternId: PAT_15
+    difficultyTier: 2
+    slots:
+    - lane: -1
+      zOffset: 8
+      kind: 1
+      isMoving: 0
+    - lane: 0
+      zOffset: 8
+      kind: 25
+      isMoving: 0
+    - lane: 1
+      zOffset: 10
+      kind: 12
+      isMoving: 0
+  - patternId: PAT_16
+    difficultyTier: 2
+    slots:
+    - lane: 0
+      zOffset: 8
+      kind: 4
+      isMoving: 0
+    - lane: 1
+      zOffset: 8
+      kind: 16
+      isMoving: 0
+    - lane: 0
+      zOffset: 20
+      kind: 11
+      isMoving: 0
+  - patternId: PAT_17
+    difficultyTier: 2
+    slots:
+    - lane: -1
+      zOffset: 8
+      kind: 4
+      isMoving: 0
+    - lane: 0
+      zOffset: 8
+      kind: 10
+      isMoving: 0
+    - lane: 1
+      zOffset: 8
+      kind: 2
+      isMoving: 0
+  - patternId: PAT_18
+    difficultyTier: 2
+    slots:
+    - lane: -1
+      zOffset: 8
+      kind: 16
+      isMoving: 0
+    - lane: 0
+      zOffset: 8
+      kind: 2
+      isMoving: 0
+  - patternId: PAT_19
+    difficultyTier: 2
+    slots:
+    - lane: 0
+      zOffset: 8
+      kind: 19
+      isMoving: 0
+    - lane: 1
+      zOffset: 8
+      kind: 13
+      isMoving: 0
+  - patternId: PAT_20
+    difficultyTier: 2
+    slots:
+    - lane: -1
+      zOffset: 8
+      kind: 19
+      isMoving: 0
+    - lane: 1
+      zOffset: 8
+      kind: 21
+      isMoving: 0
+  - patternId: PAT_21
+    difficultyTier: 3
+    slots:
+    - lane: -1
+      zOffset: 8
+      kind: 13
+      isMoving: 0
+    - lane: 0
+      zOffset: 8
+      kind: 21
+      isMoving: 1
+    - lane: 1
+      zOffset: 8
+      kind: 10
+      isMoving: 0
+    - lane: -1
+      zOffset: 20
+      kind: 11
+      isMoving: 0
+    - lane: 0
+      zOffset: 21
+      kind: 14
+      isMoving: 0
+    - lane: 1
+      zOffset: 21
+      kind: 21
+      isMoving: 1
+  - patternId: PAT_22
+    difficultyTier: 3
+    slots:
+    - lane: -1
+      zOffset: 10
+      kind: 12
+      isMoving: 0
+    - lane: 0
+      zOffset: 8
+      kind: 1
+      isMoving: 0
+    - lane: 1
+      zOffset: 8
+      kind: 23
+      isMoving: 1
+    - lane: -1
+      zOffset: 21
+      kind: 13
+      isMoving: 0
+    - lane: 1
+      zOffset: 21
+      kind: 1
+      isMoving: 0
+  - patternId: PAT_23
+    difficultyTier: 3
+    slots:
+    - lane: -1
+      zOffset: 8
+      kind: 1
+      isMoving: 0
+    - lane: 1
+      zOffset: 8
+      kind: 4
+      isMoving: 0
+    - lane: -1
+      zOffset: 21
+      kind: 23
+      isMoving: 1
+    - lane: 0
+      zOffset: 21
+      kind: 3
+      isMoving: 0
+  - patternId: PAT_24
+    difficultyTier: 3
+    slots:
+    - lane: -1
+      zOffset: 8
+      kind: 23
+      isMoving: 1
+    - lane: 0
+      zOffset: 8
+      kind: 4
+      isMoving: 0
+    - lane: 0
+      zOffset: 21
+      kind: 15
+      isMoving: 1
+    - lane: 1
+      zOffset: 21
+      kind: 2
+      isMoving: 0
+  - patternId: PAT_25
+    difficultyTier: 3
+    slots:
+    - lane: -1
+      zOffset: 8
+      kind: 10
+      isMoving: 0
+    - lane: 0
+      zOffset: 8
+      kind: 25
+      isMoving: 1
+    - lane: 1
+      zOffset: 8
+      kind: 2
+      isMoving: 0
+    - lane: -1
+      zOffset: 21
+      kind: 16
+      isMoving: 1
+    - lane: 1
+      zOffset: 21
+      kind: 19
+      isMoving: 1
+  - patternId: PAT_26
+    difficultyTier: 3
+    slots:
+    - lane: -1
+      zOffset: 8
+      kind: 25
+      isMoving: 1
+    - lane: 1
+      zOffset: 8
+      kind: 16
+      isMoving: 1
+    - lane: -1
+      zOffset: 21
+      kind: 13
+      isMoving: 0
+    - lane: 0
+      zOffset: 21
+      kind: 20
+      isMoving: 1
+    - lane: 1
+      zOffset: 20
+      kind: 11
+      isMoving: 0
+  - patternId: PAT_27
+    difficultyTier: 3
+    slots:
+    - lane: -1
+      zOffset: 8
+      kind: 2
+      isMoving: 0
+    - lane: 0
+      zOffset: 8
+      kind: 16
+      isMoving: 1
+    - lane: 0
+      zOffset: 21
+      kind: 3
+      isMoving: 0
+    - lane: 1
+      zOffset: 21
+      kind: 23
+      isMoving: 1
+  - patternId: PAT_28
+    difficultyTier: 3
+    slots:
+    - lane: 0
+      zOffset: 8
+      kind: 13
+      isMoving: 0
+    - lane: 1
+      zOffset: 8
+      kind: 19
+      isMoving: 1
+    - lane: -1
+      zOffset: 21
+      kind: 4
+      isMoving: 0
+    - lane: 1
+      zOffset: 21
+      kind: 2
+      isMoving: 0
+  - patternId: PAT_29
+    difficultyTier: 3
+    slots:
+    - lane: -1
+      zOffset: 8
+      kind: 13
+      isMoving: 0
+    - lane: 0
+      zOffset: 8
+      kind: 10
+      isMoving: 0
+    - lane: 1
+      zOffset: 8
+      kind: 1
+      isMoving: 0
+    - lane: -1
+      zOffset: 21
+      kind: 25
+      isMoving: 1
+    - lane: 0
+      zOffset: 21
+      kind: 14
+      isMoving: 0
+  - patternId: PAT_30
+    difficultyTier: 3
+    slots:
+    - lane: -1
+      zOffset: 8
+      kind: 19
+      isMoving: 1
+    - lane: 0
+      zOffset: 8
+      kind: 1
+      isMoving: 0
+    - lane: 0
+      zOffset: 21
+      kind: 17
+      isMoving: 1
+    - lane: 1
+      zOffset: 21
+      kind: 1
+      isMoving: 0
+  - patternId: PAT_31
+    difficultyTier: 4
+    slots:
+    - lane: 0
+      zOffset: 8
+      kind: 21
+      isMoving: 1
+    - lane: 1
+      zOffset: 8
+      kind: 4
+      isMoving: 0
+    - lane: -1
+      zOffset: 21
+      kind: 19
+      isMoving: 1
+    - lane: 0
+      zOffset: 20
+      kind: 11
+      isMoving: 0
+    - lane: 1
+      zOffset: 21
+      kind: 21
+      isMoving: 1
+  - patternId: PAT_32
+    difficultyTier: 4
+    slots:
+    - lane: -1
+      zOffset: 8
+      kind: 21
+      isMoving: 1
+    - lane: 1
+      zOffset: 8
+      kind: 23
+      isMoving: 1
+    - lane: -1
+      zOffset: 21
+      kind: 4
+      isMoving: 0
+    - lane: 0
+      zOffset: 21
+      kind: 22
+      isMoving: 1
+  - patternId: PAT_33
+    difficultyTier: 4
+    slots:
+    - lane: -1
+      zOffset: 8
+      kind: 4
+      isMoving: 0
+    - lane: 0
+      zOffset: 8
+      kind: 23
+      isMoving: 1
+    - lane: 1
+      zOffset: 8
+      kind: 10
+      isMoving: 0
+    - lane: 0
+      zOffset: 21
+      kind: 14
+      isMoving: 0
+    - lane: 1
+      zOffset: 21
+      kind: 25
+      isMoving: 1
+  - patternId: PAT_34
+    difficultyTier: 4
+    slots:
+    - lane: 0
+      zOffset: 8
+      kind: 2
+      isMoving: 0
+    - lane: 1
+      zOffset: 8
+      kind: 25
+      isMoving: 1
+    - lane: -1
+      zOffset: 21
+      kind: 13
+      isMoving: 0
+    - lane: 1
+      zOffset: 21
+      kind: 1
+      isMoving: 0
+  - patternId: PAT_35
+    difficultyTier: 4
+    slots:
+    - lane: -1
+      zOffset: 8
+      kind: 2
+      isMoving: 0
+    - lane: 1
+      zOffset: 8
+      kind: 13
+      isMoving: 0
+    - lane: -1
+      zOffset: 21
+      kind: 16
+      isMoving: 1
+    - lane: 0
+      zOffset: 21
+      kind: 3
+      isMoving: 0
+  - patternId: PAT_36
+    difficultyTier: 4
+    slots:
+    - lane: -1
+      zOffset: 8
+      kind: 25
+      isMoving: 1
+    - lane: 0
+      zOffset: 8
+      kind: 13
+      isMoving: 0
+    - lane: 1
+      zOffset: 10
+      kind: 12
+      isMoving: 0
+    - lane: -1
+      zOffset: 20
+      kind: 11
+      isMoving: 0
+    - lane: 0
+      zOffset: 21
+      kind: 20
+      isMoving: 1
+    - lane: 1
+      zOffset: 21
+      kind: 2
+      isMoving: 0
+  - patternId: PAT_37
+    difficultyTier: 4
+    slots:
+    - lane: -1
+      zOffset: 8
+      kind: 10
+      isMoving: 0
+    - lane: 0
+      zOffset: 8
+      kind: 16
+      isMoving: 1
+    - lane: 1
+      zOffset: 8
+      kind: 1
+      isMoving: 0
+    - lane: -1
+      zOffset: 21
+      kind: 21
+      isMoving: 1
+    - lane: 1
+      zOffset: 21
+      kind: 23
+      isMoving: 1
+  - patternId: PAT_38
+    difficultyTier: 4
+    slots:
+    - lane: -1
+      zOffset: 8
+      kind: 16
+      isMoving: 1
+    - lane: 1
+      zOffset: 8
+      kind: 19
+      isMoving: 1
+    - lane: -1
+      zOffset: 21
+      kind: 13
+      isMoving: 0
+    - lane: 0
+      zOffset: 21
+      kind: 24
+      isMoving: 1
+  - patternId: PAT_39
+    difficultyTier: 4
+    slots:
+    - lane: -1
+      zOffset: 8
+      kind: 1
+      isMoving: 0
+    - lane: 0
+      zOffset: 8
+      kind: 19
+      isMoving: 1
+    - lane: 0
+      zOffset: 21
+      kind: 3
+      isMoving: 0
+    - lane: 1
+      zOffset: 21
+      kind: 16
+      isMoving: 1
+  - patternId: PAT_40
+    difficultyTier: 4
+    slots:
+    - lane: 0
+      zOffset: 8
+      kind: 4
+      isMoving: 0
+    - lane: 1
+      zOffset: 8
+      kind: 21
+      isMoving: 1
+    - lane: -1
+      zOffset: 21
+      kind: 4
+      isMoving: 0
+    - lane: 1
+      zOffset: 21
+      kind: 2
+      isMoving: 0
+  menuMusic: {fileID: 8300000, guid: 9f4b776d02a83694283a14e4cb0d2e64, type: 3}
+  sfxGlideLoop: {fileID: 8300000, guid: 2189d8d586ef05c4b875545cd2ef779e, type: 3}
+  sfxTurn: {fileID: 8300000, guid: 2531c3f7e8e216d4da6ebb6d53f65769, type: 3}
+  sfxCoin: {fileID: 8300000, guid: 7c99724ffbf21ea4e906580aad12f72e, type: 3}
+  sfxJump: {fileID: 8300000, guid: 0efc486845ee65b4f9038148d58ccea3, type: 3}
+  sfxLand: {fileID: 8300000, guid: b2e17f81cb03bf14aa2dc156cc30eb07, type: 3}
+  sfxCrash: {fileID: 8300000, guid: a7bc3c655d5e32247919071096123149, type: 3}
+  sfxShield: {fileID: 8300000, guid: ec802d280b87bed4f8d66a743ad2c571, type: 3}
+  sfxPowerUp: {fileID: 8300000, guid: 30bc7e9e5687b934ba45c82eea8509de, type: 3}
+  sfxTurbo: {fileID: 8300000, guid: 535130f533256a4448006d56b2a75738, type: 3}
+  sfxTrick: {fileID: 8300000, guid: f8ea54dffab759d40a45dead243cab82, type: 3}
+  sfxNearMiss: {fileID: 8300000, guid: a2793390bf3c75f42871381b80a4d7ef, type: 3}
+  sfxVictory: {fileID: 8300000, guid: eac80ec2ba48afe4d8a9df04b3e97b26, type: 3}
+  sfxDefeat: {fileID: 8300000, guid: 97c9f1754eccca14a80c2c28b2a84dc9, type: 3}
+  sfxUiClick: {fileID: 8300000, guid: 374413b9f27d64146a4e0894c415e857, type: 3}
+  sfxChest: {fileID: 8300000, guid: e780671bbdb66f244a3e17826b22b5e5, type: 3}
+  sfxPurchase: {fileID: 8300000, guid: ea8127d7a2aed41428d902ea60a9cdd2, type: 3}
+  logoSprite: {fileID: 21300000, guid: 9443f7b55b08f194986fdc2faa9f3268, type: 3}
+  menuBgSprite: {fileID: 21300000, guid: 57e5dd4ccc13ddb499c367b091a20035, type: 3}
+  btnGreen: {fileID: 21300000, guid: fdcc93213545b4e4dbf6108e0fc06cbf, type: 3}
+  btnBlue: {fileID: 21300000, guid: b78c75bd31503454b90c2506eef759a8, type: 3}
+  btnRed: {fileID: 21300000, guid: 5a0db05307cde0d4bbb37936b4bbe4ed, type: 3}
+  panelIce: {fileID: 21300000, guid: 38b11c1efc4da064088280060171f0cb, type: 3}
+  progressBg: {fileID: 21300000, guid: 604cb4028fe15f4488240031ef2c620c, type: 3}
+  progressFill: {fileID: 21300000, guid: c0e67eb68dad79342b370081c5494ac5, type: 3}
+  flagCheckered: {fileID: 21300000, guid: 217b37c0f35be084596d8267d077893f, type: 3}
+  iconCoin: {fileID: 21300000, guid: cadc412cd5adff442ada8b17bda8187b, type: 3}
+  iconGem: {fileID: 21300000, guid: f1dd4c193fce54649b7ee82495ee1198, type: 3}
+  iconHeart: {fileID: 21300000, guid: 9ecc19420c8727d40b76e733e3f05767, type: 3}
+  iconShield: {fileID: 21300000, guid: e2b6eb6af9783df44a6b8021c5b5c963, type: 3}
+  iconMagnet: {fileID: 21300000, guid: d946b3b6d1198724094d84f49d15d4d3, type: 3}
+  iconRocket: {fileID: 21300000, guid: eb0ec97528b4fc946b28e46c6fef6278, type: 3}
+  iconStar: {fileID: 21300000, guid: 5f809e10d79a469478d2adbef0ddf3a5, type: 3}
+  iconTrophy: {fileID: 21300000, guid: cf135234669fdc94cb21d56e0728d748, type: 3}
+  iconGear: {fileID: 21300000, guid: 5e85b1d5bca944048978426519a1c49a, type: 3}
+  iconShop: {fileID: 21300000, guid: 2526e987810d5f14c873e7c8d4728fff, type: 3}
+  iconMissions: {fileID: 21300000, guid: a8b6f4769d8197c4a8c209e187c6aebf, type: 3}
+  iconLeaderboard: {fileID: 21300000, guid: ff2a69f027adeee46b15143e4cbdcaa4, type: 3}
+  iconPause: {fileID: 21300000, guid: fa9a31d32c0a7a0438793129a60477e5, type: 3}
+  iconReplay: {fileID: 21300000, guid: ba53cb37d5d199d43a83cbf9f2ae9be9, type: 3}
+  iconSound: {fileID: 21300000, guid: 9a32274f36779be429e02f8d7b5ff4b3, type: 3}
+  iconMusic: {fileID: 21300000, guid: 07982193a815fbb41b415551f60f3c41, type: 3}
+  particleSprites: []
